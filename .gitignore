@@ -1,5 +1,6 @@
-.theos/
+build/
 packages/
-obj/
+.stage/
 *.deb
 *.zip
+.DS_Store

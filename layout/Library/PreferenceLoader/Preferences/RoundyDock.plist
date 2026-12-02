@@ -2,18 +2,45 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>entry</key>
-	<dict>
-		<key>bundle</key>
-		<string>RoundyDockPrefs</string>
-		<key>cell</key>
-		<string>PSLinkCell</string>
-		<key>icon</key>
-		<string>icon.png</string>
-		<key>isController</key>
-		<true/>
-		<key>label</key>
-		<string>RoundyDock</string>
-	</dict>
+    <key>entry</key>
+    <dict>
+        <key>cell</key>
+        <string>PSLinkCell</string>
+        <key>label</key>
+        <string>RoundyDock</string>
+    </dict>
+    <key>title</key>
+    <string>RoundyDock</string>
+    <key>items</key>
+    <array>
+        <dict>
+            <key>cell</key>
+            <string>PSGroupCell</string>
+            <key>label</key>
+            <string>General</string>
+            <key>footerText</key>
+            <string>Floating rounded glass capsule around the dock icons.</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSSwitchCell</string>
+            <key>defaults</key>
+            <string>alt.blxck.roundy</string>
+            <key>key</key>
+            <string>enabled</string>
+            <key>label</key>
+            <string>Enabled</string>
+            <key>default</key>
+            <true/>
+            <key>PostNotification</key>
+            <string>alt.blxck.roundy/settingschanged</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSGroupCell</string>
+            <key>footerText</key>
+            <string>RoundyDock for iOS 6. Dock implementation from LegacyUI.</string>
+        </dict>
+    </array>
 </dict>
 </plist>

@@ -1,0 +1,80 @@
+# RoundyDock for iOS 6.1.6 (iPhone 3GS, armv7)
+#
+# build with meow by sqmrak, https://github.com/sqmrak/meow
+#
+# The armv7 slice below is the same Termux/Android cross build used for
+# Legacy13HUD:
+#   * clang comes from Termux (LLVM 21, it still emits armv7 Mach-O objects)
+#   * ld64 comes from the theos aarch64 toolchain, run through glibc-runner
+#   * ldid is built natively for Android from ProcursusTeam/ldid
+# Point MEOW_TC at toolchain/ and MEOW_SDK_ARMV7 at iPhoneOS6.1.sdk, then:
+#
+#   meow build
+#
+# A regular theos toolchain on Linux/macOS can replace this slice by deleting
+# [slice.armv7] and letting [project] generate the default slice.
+
+default = ["RoundyDock-deb"]
+
+[project]
+name = "RoundyDock"
+kind = "tweak"
+archs = ["armv7"]
+min_ios = "6.0"
+sdk = "6.1"
+filter_bundles = ["com.apple.springboard"]
+frameworks = ["Foundation", "UIKit", "QuartzCore", "CoreGraphics"]
+arc = true
+cflags = ["-I${MEOW_HEADERS}", "-F${MEOW_VENDOR_LIB}", "-Wno-deprecated-declarations"]
+ldflags = ["-F${MEOW_VENDOR_LIB}", "--ld-path=${MEOW_TC}/ld"]
+strip = true
+
+[[project.file]]
+from = "README.md"
+to = "usr/share/roundydock/README.md"
+
+[[project.file]]
+from = "layout/Library/PreferenceLoader/Preferences/RoundyDock.plist"
+to = "Library/PreferenceLoader/Preferences/RoundyDock.plist"
+
+[slice.armv7]
+cc = "${MEOW_CLANG}"
+ar = "${MEOW_AR}"
+flags = [
+    "-target", "arm-apple-darwin11",
+    "-B", "${MEOW_TC}",
+    "-arch", "armv7",
+    "-miphoneos-version-min=6.0",
+    "-isysroot", "${MEOW_SDK_ARMV7}",
+]
+
+[package]
+id = "alt.blxck.roundy"
+name = "RoundyDock"
+version = "1.0.0"
+description = "RoundyDock - floating rounded glass dock for iOS 6.1, made for the iPhone 3GS."
+maintainer = "thepoplive"
+author = "thepoplive (dock implementation from LegacyUI)"
+section = "Tweaks"
+depends = "mobilesubstrate, firmware (>= 6.0)"
+scripts = { postinst = "packaging/postinst", postrm = "packaging/postrm" }
+fields = { Homepage = "https://github.com/thepoplive/RoundyDock" }
+
+# Explicit release audit. Run `meow build release` after a normal build.
+[verify.release]
+file = "build/armv7/RoundyDock.dylib"
+slices = ["armv7"]
+min_ios = "6.0"
+signed = true
+allow_dylibs = ["/usr/lib/", "/System/Library/", "/Library/Frameworks/"]
+forbid_symbols = [
+    "_UIVisualEffectView",
+    "_UIBlurEffect",
+    "_UIAlertController",
+    "_UIFontDescriptor",
+    "_UIDynamicAnimator",
+    "_UIScreenEdgePanGestureRecognizer",
+    "_UIFeedbackGenerator",
+    "_NSURLSession",
+]
+require_symbols = ["_OBJC_CLASS_$_RDDockController", "_OBJC_CLASS_$_RDDockView"]
